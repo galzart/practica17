@@ -1,12 +1,18 @@
+# BookTracker — система учёта прочитанных книг
+
 ASP.NET Core Web API (.NET 8) + EF Core + SQLite.
 
-- **Author** 1 — * **Book**
-- **Genre** 1 — * **Book**
-- **Book** 1 — * **ReadingRecord** (дата начала/окончания, оценка, отзыв)
+## Структура
+- `Models/`, `Data/` — сущности (Author, Genre, Book, ReadingRecord), DbContext, сид через Fluent API (ПЗ 17)
+- `Repositories/` — generic-репозиторий, репозитории с Include, Unit of Work
+- `Services/` — бизнес-логика и валидация (проверка связей, конфликты при удалении)
+- `DTOs/` — DTO и атрибуты валидации
+- `Mapping/` — методы расширения `ToDto()` / `ToEntity()`
+- `Controllers/` — тонкие CRUD-контроллеры (без try-catch и бизнес-логики)
+- `Middleware/` — `ExceptionHandlingMiddleware`, единый формат ошибок
+- `REPORT.md` — сводная таблица запросов (ПЗ 18)
 
-Тестовые данные (по 5 записей на сущность) заданы через Fluent API (`HasData`) в `Data/AppDbContext.cs`.
-Строка подключения — в `appsettings.json` (`ConnectionStrings:DefaultConnection`).
-
+## Запуск
 ```bash
 dotnet tool install --global dotnet-ef      # если ещё не установлен
 dotnet restore
